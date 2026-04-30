@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משוב תקופת חירום — מעני הרשת</title>
+  <style>
+    :root {
+      --navy: #0f2044;
+      --navy2: #1a3461;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --gold: #d4a017;
+      --gold-light: #fef3c7;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #111827;
+      --text2: #4b5563;
+      --text3: #9ca3af;
+      --border: #e5e7eb;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .header-logo-placeholder {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .header-text { flex: 1; }
+    .header-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+    .header-sub {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+    .header-badge {
+      background: var(--gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    /* PROGRESS */
+    .progress-wrap {
+      background: rgba(255,255,255,0.08);
+      padding: 8px 20px 10px;
+    }
+    .progress-inner { max-width: 720px; margin: 0 auto; }
+    .progress-bar-bg {
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 100px;
+    }
+
+    /* INTRO */
+    .intro-card {
+      background: linear-gradient(135deg, #1a3461 0%, #2563eb 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 24px 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 24px rgba(37,99,235,0.3);
+    }
+    .intro-emoji { font-size: 2.2rem; margin-bottom: 10px; }
+    .intro-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .intro-text { font-size: 0.88rem; opacity: 0.88; line-height: 1.7; }
+
+    /* SECTION */
+    .section {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-title-wrap {}
+    .section-num { font-size: 0.72rem; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .section-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .section-body { padding: 18px 22px 22px; }
+
+    /* QUESTION */
+    .q-block { margin-bottom: 22px; }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .q-label .req { color: var(--blue); margin-right: 2px; }
+
+    /* SELECT */
+    .apple-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      direction: rtl;
+    }
+    .apple-select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    /* TEXT INPUT */
+    .apple-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      direction: rtl;
+      resize: vertical;
+    }
+    .apple-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    /* RADIO PILLS */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .radio-group.vertical {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .radio-label input[type="radio"] { display: none; }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.88rem;
+      color: var(--text2);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .radio-label input[type="radio"]:checked + .radio-pill {
+      background: var(--blue-light);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* SCALE BUTTONS */
+    .scale-wrap { display: flex; gap: 6px; align-items: center; }
+    .scale-label-text { font-size: 0.78rem; color: var(--text3); white-space: nowrap; flex-shrink: 0; }
+    .scale-buttons { display: flex; gap: 6px; flex: 1; }
+    .scale-btn-label { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; cursor: pointer; }
+    .scale-btn-label input[type="radio"] { display: none; }
+    .scale-btn {
+      width: 100%;
+      height: 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scale-btn-label input[type="radio"]:checked + .scale-btn {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+    .scale-sublabel { font-size: 0.68rem; color: var(--text3); text-align: center; }
+
+    /* OVERALL GRID */
+    .rating-grid { width: 100%; }
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rating-row:last-child { border-bottom: none; }
+    .rating-row-label { flex: 1; font-size: 0.88rem; font-weight: 500; }
+    .rating-row-btns { display: flex; gap: 5px; }
+    .rating-row-btns .scale-btn-label { flex: none; }
+    .rating-row-btns .scale-btn { width: 36px; height: 36px; border-radius: 8px; font-size: 0.85rem; }
+
+    /* SUBMIT AREA */
+    .submit-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      text-align: center;
+    }
+    .submit-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .submit-sub { font-size: 0.85rem; color: var(--text2); margin-bottom: 20px; }
+    .btn-submit {
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover { background: var(--navy2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(15,32,68,0.3); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* SUCCESS */
+    .success-screen {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .success-icon { font-size: 4rem; margin-bottom: 16px; }
+    .success-title { font-size: 1.4rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+    .success-text { font-size: 0.92rem; color: var(--text2); line-height: 1.8; }
+
+    /* SECTION COLORS */
+    .ic-info   { background: #EEF2FF; }
+    .ic-posts  { background: #FDF4FF; }
+    .ic-class  { background: #F0FDF4; }
+    .ic-menora { background: #FFF7ED; }
+    .ic-stud   { background: #F0F9FF; }
+    .ic-mis    { background: #FFF1F2; }
+    .ic-admin  { background: #F8FAFC; }
+    .ic-teen   { background: #FEFCE8; }
+    .ic-camp   { background: #FFF0F5; }
+    .ic-hq     { background: #F0FDF4; }
+    .ic-sum    { background: #EFF6FF; }
+
+    /* VALIDATION */
+    .field-error { border-color: #ef4444 !important; }
+    .error-msg { color: #ef4444; font-size: 0.78rem; margin-top: 4px; }
+    .required-note { font-size: 0.78rem; color: var(--text3); margin-bottom: 20px; margin-top: -4px; }
+
+    @media (max-width: 540px) {
+      .header-inner { padding: 12px 14px; }
+      .header-logo, .header-logo-placeholder { width: 42px; height: 42px; }
+      .header-title { font-size: 0.92rem; }
+      .section-body { padding: 14px 14px 18px; }
+      .section-header { padding: 14px 14px 12px; }
+      .scale-wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <img src="/logo-chabad.png" class="header-logo" alt="רשת אהלי יוסף יצחק"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div class="header-logo-placeholder" style="display:none">🕍</div>
+    <div class="header-text">
+      <div class="header-title">משוב תקופת חירום — מעני הרשת</div>
+      <div class="header-sub">רשת אהלי יוסף יצחק · תשפ"ה</div>
+    </div>
+    <div class="header-badge">סקר מנהלות</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressLabel">התחלה</span>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="formWrap">
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="intro-emoji">📋</div>
+    <div class="intro-title">שלום מנהלת יקרה</div>
+    <div class="intro-text">
+      הסקר הזה נועד לאסוף את משובכן על מעני הרשת לשעת חירום — שיעורי זום, כינוסים, מבצעים, אתר מנורה ועוד.<br>
+      תשובותיכן חשובות לנו מאוד לשיפור הפעילות בעתיד. השלמת הסקר אורכת כ-10 דקות.
+    </div>
+  </div>
+  <p class="required-note">* שדות חובה</p>
+
+  <!-- SECTION 0: INFO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-info">🏫</div>
+      <div class="section-title-wrap">
+        <div class="section-num">פרטי מזהה</div>
+        <div class="section-title">בית הספר והמנהלת</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">שם בית הספר <span class="req">*</span></div>
+        <select class="apple-select" name="entry.1830070707" id="f-school" required>
+          <option value="">— בחרי בית ספר —</option>
+          <option>אופקים- בנות</option>
+          <option>חולון - בנות</option>
+          <option>אשדוד - בנות</option>
+          <option>חיפה - בנות</option>
+          <option>אשקלון - בנות</option>
+          <option>טבריה - בנות</option>
+          <option>חריש - בנים/בנות</option>
+          <option>טבריה - בנים</option>
+          <option>יבנה - בנות</option>
+          <option>באר שבע - בנות</option>
+          <option>בית שמש - בנות</option>
+          <option>נוף הגליל - בנות</option>
+          <option>לוד - בנות</option>
+          <option>ירושלים-גילה - בנות</option>
+          <option>ביתר עלית - בנות</option>
+          <option>כפר חב"ד - בנות צעירות</option>
+          <option>כפר חב"ד - בנות בוגרות</option>
+          <option>מגדל העמק - בנות</option>
+          <option>נס ציונה - בנות</option>
+          <option>לוד - אחיסמך - בנות</option>
+          <option>חדרה - בנות</option>
+          <option>כפר סבא - בנות</option>
+          <option>נתיבות - בנות</option>
+          <option>נתניה - בנות</option>
+          <option>עמנוא-ל - בנות</option>
+          <option>עפולה</option>
+          <option>ערד - בנות</option>
+          <option>עתלית-חוף הכרמל - בנות</option>
+          <option>פתח תקווה - בנות</option>
+          <option>צפת - בנות</option>
+          <option>אלעד - בנות</option>
+          <option>קרית ארבע - חברון - בנות</option>
+          <option>קרית גת - בנות</option>
+          <option>קרית מלאכי - בנות</option>
+          <option>ראשון לציון - בנות</option>
+          <option>רחובות - בנות</option>
+          <option>תל אביב-יפו - בנות</option>
+          <option>תל ציון - בנות</option>
+        </select>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">שם המנהלת</div>
+        <input type="text" class="apple-input" name="entry.295459371" id="f-name" placeholder="שם מלא" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 1: POSTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-posts">📱</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק א׳</div>
+        <div class="section-title">פוסטים להפצה</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">האם השתמשתם בפוסטים שהרשת שלחה? <span class="req">*</span></div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.1293573412" value="כן — השתמשנו הרבה"><span class="radio-pill">כן — הרבה</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1293573412" value="חלקית"><span class="radio-pill">חלקית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1293573412" value="מעט"><span class="radio-pill">מעט</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1293573412" value="לא הגיעו אלינו"><span class="radio-pill">לא הגיעו</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">כמה הפוסטים הפחיתו מהעומס שלכן? (1=כלל לא, 5=מאוד)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">כלל לא</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.2104504306" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.2104504306" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.2104504306" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.2104504306" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.2104504306" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מאוד</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">לאיזה קהל הכי היה צריך פוסטים?</div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.1340761827" value="צוות מורים"><span class="radio-pill">צוות</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1340761827" value="הורים"><span class="radio-pill">הורים</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1340761827" value="תלמידים"><span class="radio-pill">תלמידים</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1340761827" value="לא עבד"><span class="radio-pill">לא עבד</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">מה חסר? מה ניתן לשפר?</div>
+        <textarea class="apple-input" name="entry.1790241900" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: SHARED LESSONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-class">📚</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ב׳</div>
+        <div class="section-title">שיעורים משותפים</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">האם הצוות השתמש בשיעורים המשותפים שהרשת הכינה? <span class="req">*</span></div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.1108539783" value="כן — רוב השכבות"><span class="radio-pill">כן — רוב השכבות</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1108539783" value="חלקית"><span class="radio-pill">חלקית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1108539783" value="מעט"><span class="radio-pill">מעט</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1108539783" value="לא"><span class="radio-pill">לא</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">כמה השיעורים הפחיתו מעומס המורים? (1=כלל לא, 5=מאוד)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">כלל לא</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.1088431321" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1088431321" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1088431321" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1088431321" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1088431321" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מאוד</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">מהם המכשולים העיקריים לשימוש?</div>
+        <textarea class="apple-input" name="entry.245631185" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">לאילו כיתות / מקצועות צריך שיעורים נוספים?</div>
+        <textarea class="apple-input" name="entry.1702952699" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: MENORAH SITE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-menora">🕯️</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ג׳</div>
+        <div class="section-title">אתר מנורה</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">כמה השתמשתם באתר מנורה?</div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.2029036769" value="הרבה"><span class="radio-pill">הרבה</span></label>
+          <label class="radio-label"><input type="radio" name="entry.2029036769" value="חלקית"><span class="radio-pill">חלקית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.2029036769" value="מעט"><span class="radio-pill">מעט</span></label>
+          <label class="radio-label"><input type="radio" name="entry.2029036769" value="לא"><span class="radio-pill">לא</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">נגישות האתר (1=קשה, 5=מעולה)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">קשה</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.1908476045" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1908476045" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1908476045" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1908476045" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1908476045" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מעולה</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">איכות ורלוונטיות התכנים (1=חלש, 5=מעולה)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">חלש</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.1566654657" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1566654657" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1566654657" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1566654657" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1566654657" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מעולה</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">מה שירת את בית הספר? מה כדאי להוסיף?</div>
+        <textarea class="apple-input" name="entry.1209397797" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: STUDENT ASSEMBLIES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-stud">🎓</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ד׳</div>
+        <div class="section-title">כינוסי תלמידות</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">האם תלמידות השתתפו בכינוסים?</div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.2089980243" value="כן"><span class="radio-pill">כן</span></label>
+          <label class="radio-label"><input type="radio" name="entry.2089980243" value="חלקית"><span class="radio-pill">חלקית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.2089980243" value="מעט"><span class="radio-pill">מעט</span></label>
+          <label class="radio-label"><input type="radio" name="entry.2089980243" value="בכלל לא"><span class="radio-pill">בכלל לא</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">על פי התרשמות הצוות — מה רמת ההשפעה על התלמידות? (1=מועט, 5=גדולה)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">מועט</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.458837108" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.458837108" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.458837108" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.458837108" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.458837108" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">גדולה</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">מה עבד טוב? מה לשפר?</div>
+        <textarea class="apple-input" name="entry.1597276125" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 6: ADMIN ASSEMBLIES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-admin">🤝</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ה׳</div>
+        <div class="section-title">כינוסי מנהלות</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">עד כמה הכינוס היה מנחם / מחזק? (1=כלל לא, 5=מאוד)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">כלל לא</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.454212218" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.454212218" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.454212218" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.454212218" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.454212218" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מאוד</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">מה היה התרומה העיקרית של הכינוס?</div>
+        <div class="radio-group vertical">
+          <label class="radio-label"><input type="radio" name="entry.706530776" value="שיתוף וידע"><span class="radio-pill">שיתוף ידע והתנסויות</span></label>
+          <label class="radio-label"><input type="radio" name="entry.706530776" value="תמיכה רגשית"><span class="radio-pill">תמיכה רגשית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.706530776" value="חיזוק התקשרות"><span class="radio-pill">חיזוק ההתקשרות</span></label>
+          <label class="radio-label"><input type="radio" name="entry.706530776" value="כל הנ&quot;ל"><span class="radio-pill">כל הנ"ל</span></label>
+          <label class="radio-label"><input type="radio" name="entry.706530776" value="לא תרמו"><span class="radio-pill">לא תרמו</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">מה הייתן משנות / מוסיפות?</div>
+        <textarea class="apple-input" name="entry.1132701578" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 7: MITHCHABERET (TEENS) -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-teen">💫</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ו׳</div>
+        <div class="section-title">כינוס "מתחברת" — שנות ז׳-ח׳</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">האם תלמידות שנות ז׳-ח׳ השתתפו בכינוס?</div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.448957251" value="כן — רוב הבנות"><span class="radio-pill">כן — רוב הבנות</span></label>
+          <label class="radio-label"><input type="radio" name="entry.448957251" value="חלקית"><span class="radio-pill">חלקית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.448957251" value="מעט"><span class="radio-pill">מעט</span></label>
+          <label class="radio-label"><input type="radio" name="entry.448957251" value="לא"><span class="radio-pill">לא</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">עד כמה הכינוס ענה לצרכים הרגשיים? (1=מועט, 5=מאוד)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">מועט</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.993416152" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.993416152" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.993416152" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.993416152" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.993416152" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מאוד</span>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">תכנים / דוברים שהשפיעו ביותר</div>
+        <textarea class="apple-input" name="entry.1076476230" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 8: CAMPAIGN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-camp">⭐</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ז׳</div>
+        <div class="section-title">מבצע "גיבור כארי"</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">האם תלמידות השתתפו במבצע?</div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.995790400" value="כן — הרבה"><span class="radio-pill">כן — הרבה</span></label>
+          <label class="radio-label"><input type="radio" name="entry.995790400" value="חלקית"><span class="radio-pill">חלקית</span></label>
+          <label class="radio-label"><input type="radio" name="entry.995790400" value="מעט"><span class="radio-pill">מעט</span></label>
+          <label class="radio-label"><input type="radio" name="entry.995790400" value="לא"><span class="radio-pill">לא</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">עד כמה המבצע הניע את התלמידות? (1=כלל לא, 5=מאוד)</div>
+        <div class="scale-wrap">
+          <span class="scale-label-text">כלל לא</span>
+          <div class="scale-buttons">
+            <label class="scale-btn-label"><input type="radio" name="entry.1693375157" value="1"><div class="scale-btn">1</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1693375157" value="2"><div class="scale-btn">2</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1693375157" value="3"><div class="scale-btn">3</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1693375157" value="4"><div class="scale-btn">4</div></label>
+            <label class="scale-btn-label"><input type="radio" name="entry.1693375157" value="5"><div class="scale-btn">5</div></label>
+          </div>
+          <span class="scale-label-text">מאוד</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 9: HQ SUPPORT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-hq">📞</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ח׳</div>
+        <div class="section-title">תמיכת מטה הרשת</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">האם המטה היה זמין כשהייתן צריכות?</div>
+        <div class="radio-group vertical">
+          <label class="radio-label"><input type="radio" name="entry.1722988232" value="כן — זמינה כל הזמן"><span class="radio-pill">כן — זמינה כל הזמן</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1722988232" value="לרוב"><span class="radio-pill">לרוב</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1722988232" value="לא הצלחתי"><span class="radio-pill">לא הצלחתי להגיע</span></label>
+          <label class="radio-label"><input type="radio" name="entry.1722988232" value="לא הייתי צריכה"><span class="radio-pill">לא הייתי צריכה</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">האם המטה סייע לפעילות מקומית / ספציפית?</div>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="entry.248773816" value="כן — פרטי בשדה הבא"><span class="radio-pill">כן (פרטי מטה)</span></label>
+          <label class="radio-label"><input type="radio" name="entry.248773816" value="לא הייתי צריכה"><span class="radio-pill">לא הייתי צריכה</span></label>
+          <label class="radio-label"><input type="radio" name="entry.248773816" value="חלקית"><span class="radio-pill">חלקית</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">תארי את האירוע והסיוע שקיבלת (אם רלוונטי)</div>
+        <textarea class="apple-input" name="entry.516002396" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 10: OVERALL RATING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-sum">🏆</div>
+      <div class="section-title-wrap">
+        <div class="section-num">חלק ט׳</div>
+        <div class="section-title">דירוג כולל ומשוב</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="q-block">
+        <div class="q-label">דרגי את הערך המוסף של כל כלי (1=נמוך, 5=גבוה)</div>
+        <div class="rating-grid">
+          <div class="rating-row">
+            <span class="rating-row-label">📱 פוסטים לחיזוק</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.1300540397" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1300540397" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1300540397" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1300540397" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1300540397" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">📚 שיעורים שיתופיים</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.850562169" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.850562169" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.850562169" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.850562169" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.850562169" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">🕯️ אתר מנורה</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.1773110472" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1773110472" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1773110472" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1773110472" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1773110472" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">🎓 כנסים לתלמידים</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.1602583849" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1602583849" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1602583849" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1602583849" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1602583849" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">🤝 כנסים למנהלים</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.316632358" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.316632358" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.316632358" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.316632358" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.316632358" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">💫 מתחברת (ז׳-ח׳)</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.573940737" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.573940737" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.573940737" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.573940737" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.573940737" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">⭐ גיבור כארי</span>
+            <div class="rating-row-btns">
+              <label class="scale-btn-label"><input type="radio" name="entry.1905252684" value="1"><div class="scale-btn">1</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1905252684" value="2"><div class="scale-btn">2</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1905252684" value="3"><div class="scale-btn">3</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1905252684" value="4"><div class="scale-btn">4</div></label>
+              <label class="scale-btn-label"><input type="radio" name="entry.1905252684" value="5"><div class="scale-btn">5</div></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">משפט אחד לרשת — מה הייתן רוצות שנדע? <span class="req">*</span></div>
+        <textarea class="apple-input" name="entry.2051553218" id="f-sentence" rows="3" placeholder="כתבי כאן..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+    <div class="submit-title">תודה על זמנך!</div>
+    <div class="submit-sub">לחצי על שליחה לאחר מילוי הטופס</div>
+    <button class="btn-submit" id="submitBtn" onclick="submitForm()">שלחי משוב ←</button>
+    <div id="confirmMsg" style="display:none;align-items:flex-start;gap:14px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px 18px;margin-top:16px;text-align:right">
+      <span style="font-size:1.8rem;line-height:1">✅</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;color:#15803d;margin-bottom:4px">הטופס נפתח בלשונית חדשה עם כל תשובותייך</div>
+        <div style="font-size:0.83rem;color:#166534;line-height:1.6">כל מה שנדרש — ללחוץ על <strong>"שלח"</strong> בתחתית הדף של גוגל.<br>אם הלשונית לא נפתחה, <a href="#" onclick="submitForm(); return false;" style="color:#15803d;font-weight:700">לחצי כאן לנסות שוב</a>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✅</div>
+    <div class="success-title">המשוב נשלח בהצלחה!</div>
+    <div class="success-text">
+      תודה רבה על זמנך ועל שיתופך.<br>
+      המשוב שלך עוזר לנו לשפר את מעני הרשת עבור כלל בתי הספר.<br><br>
+      <strong>בברכת הצלחה, מטה הרשת</strong>
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+  // ===== PROGRESS =====
+  function updateProgress() {
+    var fields = document.querySelectorAll('input[required], select[required], textarea[required]');
+    var total = document.querySelectorAll('input[type="radio"], select.apple-select, textarea.apple-input').length;
+    var filled = 0;
+
+    // Count radios (groups)
+    var radioGroups = {};
+    document.querySelectorAll('input[type="radio"]').forEach(function(r) {
+      if (r.checked) radioGroups[r.name] = true;
+    });
+    filled += Object.keys(radioGroups).length;
+
+    // Count selects
+    document.querySelectorAll('select.apple-select').forEach(function(s) {
+      if (s.value) filled++;
+    });
+
+    // Count textareas
+    document.querySelectorAll('textarea.apple-input').forEach(function(t) {
+      if (t.value.trim()) filled++;
+    });
+
+    // Count text inputs
+    document.querySelectorAll('input[type="text"].apple-input').forEach(function(i) {
+      if (i.value.trim()) filled++;
+    });
+
+    var totalItems = Object.keys(getAllRadioGroups()).length +
+                     document.querySelectorAll('select.apple-select').length +
+                     document.querySelectorAll('textarea.apple-input').length +
+                     document.querySelectorAll('input[type="text"].apple-input').length;
+
+    var pct = totalItems > 0 ? Math.round((filled / totalItems) * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+
+    var sections = ['בית הספר','פוסטים','שיעורים','מנורה','תלמידות','שליחות','מנהלות','מתחברת','מבצע','מטה','דירוג'];
+    var idx = Math.min(Math.floor(pct / 10), sections.length - 1);
+    document.getElementById('progressLabel').textContent = sections[idx];
+  }
+
+  function getAllRadioGroups() {
+    var groups = {};
+    document.querySelectorAll('input[type="radio"]').forEach(function(r) {
+      groups[r.name] = true;
+    });
+    return groups;
+  }
+
+  document.addEventListener('change', updateProgress);
+  document.addEventListener('input', updateProgress);
+
+  // ===== SUBMIT =====
+  var BASE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd7T6hTsWkgcAHF5lLasp5g7qmyPcobpwJoMeC655rQnfRJag/viewform';
+
+  function getRadio(name) {
+    var r = document.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : '';
+  }
+  function getTA(name) {
+    var el = document.querySelector('[name="' + name + '"]');
+    return el ? el.value.trim() : '';
+  }
+  function enc(v) { return encodeURIComponent(v); }
+
+  function submitForm() {
+    // Validate required
+    var school = document.getElementById('f-school').value;
+    if (!school) {
+      document.getElementById('f-school').classList.add('field-error');
+      document.getElementById('f-school').scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ alert('נא לבחור בית ספר'); }, 300);
+      return;
+    }
+    var sentence = document.getElementById('f-sentence').value.trim();
+    if (!sentence) {
+      document.getElementById('f-sentence').classList.add('field-error');
+      document.getElementById('f-sentence').scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ alert('נא למלא את שדה המשפט האחד לרשת'); }, 300);
+      return;
+    }
+
+    // Build pre-fill URL with all answers
+    var params = [];
+    function add(entry, val) { if (val) params.push('entry.' + entry + '=' + enc(val)); }
+
+    add('1830070707', school);
+    add('295459371',  document.getElementById('f-name') ? document.getElementById('f-name').value.trim() : '');
+    // Posts
+    add('1293573412', getRadio('entry.1293573412'));
+    add('2104504306', getRadio('entry.2104504306'));
+    add('1340761827', getRadio('entry.1340761827'));
+    add('1790241900', getTA('entry.1790241900'));
+    // Lessons
+    add('1108539783', getRadio('entry.1108539783'));
+    add('1088431321', getRadio('entry.1088431321'));
+    add('245631185',  getTA('entry.245631185'));
+    add('1702952699', getTA('entry.1702952699'));
+    // Menora
+    add('2029036769', getRadio('entry.2029036769'));
+    add('1908476045', getRadio('entry.1908476045'));
+    add('1566654657', getRadio('entry.1566654657'));
+    add('1209397797', getTA('entry.1209397797'));
+    // Student assemblies
+    add('2089980243', getRadio('entry.2089980243'));
+    add('458837108',  getRadio('entry.458837108'));
+    add('1597276125', getTA('entry.1597276125'));
+    // Admin assemblies
+    add('454212218',  getRadio('entry.454212218'));
+    add('706530776',  getRadio('entry.706530776'));
+    add('1132701578', getTA('entry.1132701578'));
+    // Teens
+    add('448957251',  getRadio('entry.448957251'));
+    add('993416152',  getRadio('entry.993416152'));
+    add('1076476230', getTA('entry.1076476230'));
+    // Campaign
+    add('995790400',  getRadio('entry.995790400'));
+    add('1693375157', getRadio('entry.1693375157'));
+    // HQ
+    add('1722988232', getRadio('entry.1722988232'));
+    add('248773816',  getRadio('entry.248773816'));
+    add('516002396',  getTA('entry.516002396'));
+    // Overall grid
+    add('1300540397', getRadio('entry.1300540397'));
+    add('850562169',  getRadio('entry.850562169'));
+    add('1773110472', getRadio('entry.1773110472'));
+    add('1602583849', getRadio('entry.1602583849'));
+    add('627785077',  getRadio('entry.627785077'));
+    add('316632358',  getRadio('entry.316632358'));
+    add('573940737',  getRadio('entry.573940737'));
+    add('1905252684', getRadio('entry.1905252684'));
+    // Summary
+    add('2051553218', sentence);
+
+    var url = BASE_URL + '?usp=pp_url&' + params.join('&');
+
+    // Open pre-filled Google Form in new tab
+    window.open(url, '_blank');
+
+    // Show confirmation message
+    document.getElementById('confirmMsg').style.display = 'flex';
+    document.getElementById('submitBtn').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
